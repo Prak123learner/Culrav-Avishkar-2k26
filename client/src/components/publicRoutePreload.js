@@ -15,7 +15,6 @@ const routeModules = {
   "/culrav/rangsazzi": () => import("../pages/culrav/Rangsazzi"),
   "/culrav/spandan": () => import("../pages/culrav/Spandan"),
   "/culrav/razzmatazz": () => import("../pages/culrav/Razzmatazz"),
-  "/avishkar/nexus-domain": () => import("../pages/avishkar/NexusDomain"),
   "/avishkar/cyberquest": () => import("../pages/avishkar/CyberQuest"),
   "/avishkar/genesis": () => import("../pages/avishkar/Genesis"),
   "/avishkar/electromania": () => import("../pages/avishkar/Electromania"),

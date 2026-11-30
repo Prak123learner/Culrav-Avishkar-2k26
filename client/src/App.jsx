@@ -49,7 +49,6 @@ const RasayansPage = lazy(() => import("./pages/avishkar/Rasayans"));
 const AeroversePage = lazy(() => import("./pages/avishkar/Aeroverse"));
 const CosmoconPage = lazy(() => import("./pages/avishkar/Cosmocon"));
 const RobomaniaPage = lazy(() => import("./pages/avishkar/Robomania"));
-const NexusDomainPage = lazy(() => import("./pages/avishkar/NexusDomain"));
 
 function RoutePageTransition({ children }) {
   const location = useLocation();
@@ -117,10 +116,6 @@ function App() {
               <Route path="/culrav/razzmatazz" element={<Razzmatazz />} />
 
               {/* Avishkar main and sub-events */}
-              <Route
-                path="/avishkar/nexus-domain"
-                element={<NexusDomainPage />}
-              />
               <Route path="/avishkar/cyberquest" element={<CyberQuestPage />} />
               <Route path="/avishkar/genesis" element={<GenesisPage />} />
               <Route

@@ -52,8 +52,6 @@ import RobomaniaWithoutHover from "../assets/pages/avishkar/cards/Robomania_With
 import RobomaniaWithHover from "../assets/pages/avishkar/cards/Robomania_With_Hover.webp";
 
 import ButtonPlaque from "../assets/pages/avishkar/cards/ButtonCrop.webp";
-import NexusDomainWithoutHover from "../assets/pages/avishkar/cards/nexus-domain-card-20261028-c.webp";
-import NexusDomainWithHover from "../assets/pages/avishkar/cards/nexus-domain-card-20261028-d.webp";
 
 
 function AvishkarEventCard({ event, onClick, eager, mobile }) {
@@ -153,14 +151,6 @@ function AvishkarEvents() {
   }, []);
 
   const events = [
-    {
-      id: "av0",
-      name: "Nexus Domain",
-      slug: "nexus-domain",
-      tagline: "Technology, Strategy & Intelligent Innovation",
-      withoutHover: NexusDomainWithoutHover,
-      withHover: NexusDomainWithHover,
-    },
     {
       id: "av1",
       name: "CyberQuest",
