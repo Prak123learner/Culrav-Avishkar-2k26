@@ -400,6 +400,18 @@
         "title": "FIFA",
         "minTeamSize": 1,
         "maxTeamSize": 1
+      },
+      {
+        "fixedKey": "avishkar/kreedomania/10",
+        "title": "Real Cricket",
+        "minTeamSize": 1,
+        "maxTeamSize": 1
+      },
+      {
+        "fixedKey": "avishkar/kreedomania/11",
+        "title": "Smash Kart (4v4)",
+        "minTeamSize": 4,
+        "maxTeamSize": 4
       }
     ]
   },

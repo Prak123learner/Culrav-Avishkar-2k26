@@ -30,7 +30,7 @@ export const ROUTE_MAP = {
   },
   "/sponsors": {
     label: "Entering Festival Patrons",
-    subtext: "The Sovereign Titan Alliances Shall Soon Be Revealed",
+    subtext: "Honoring the Sovereign Patrons & Partners of the Dual Realms",
     kicker: "Sacrae Alliances · MMXXVI",
   },
   "/schedule": {

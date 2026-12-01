@@ -8,6 +8,7 @@ const routeModules = {
   "/avishkar": () => import("../pages/AvishkarAllEvent"),
   "/gallery": () => import("../pages/Gallery.jsx"),
   "/team": () => import("../pages/TeamPage"),
+  "/sponsors": () => import("../pages/Sponsers/Sponser_2.jsx"),
   "/culrav/anunaad": () => import("../pages/culrav/Anunaad"),
   "/culrav/darkroom": () => import("../pages/culrav/Darkroom"),
   "/culrav/rangmanch": () => import("../pages/culrav/Rangmanch"),

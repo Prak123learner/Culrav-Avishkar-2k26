@@ -1323,14 +1323,50 @@ router.post(
         (f) => f.version === event.currentVersion,
       ).fields;
       const data = v.answers(fields, req.body.answers || {});
-      v.check(
-        !(await Registration.exists({
-          eventId: event.id,
-          memberIds: { $in: members },
-        }).session(session)),
-        "A member is already registered for this event",
-        409,
-      );
+      const conflictingRegistrations = await Registration.find({
+        eventId: event.id,
+        memberIds: { $in: members },
+      })
+        .select("memberIds teamId")
+        .session(session)
+        .lean();
+      if (conflictingRegistrations.length) {
+        const selfConflict = conflictingRegistrations.some((existing) =>
+          existing.memberIds.some(
+            (id) => String(id) === String(req.participant._id),
+          ),
+        );
+        v.check(
+          !selfConflict,
+          "You are already registered for this event",
+          409,
+        );
+        const memberIdSet = new Set(members.map(String));
+        const byId = new Map(people.map((p) => [String(p._id), p]));
+        const conflicts = [];
+        const seen = new Set();
+        for (const existing of conflictingRegistrations) {
+          for (const id of existing.memberIds) {
+            const key = String(id);
+            if (!memberIdSet.has(key) || seen.has(key)) continue;
+            seen.add(key);
+            const person = byId.get(key);
+            const entryType = existing.teamId
+              ? "registered in another team"
+              : "registered solo";
+            conflicts.push(
+              person
+                ? `${person.name} (${person.caId} — ${entryType})`
+                : entryType,
+            );
+          }
+        }
+        v.check(
+          false,
+          `Cannot register team because teammate(s) are already registered for this event: ${conflicts.join(", ")}`,
+          409,
+        );
+      }
       [registration] = await Registration.create(
         [
           {

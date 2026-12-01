@@ -835,7 +835,7 @@ function EventRegistration({ event, teamsData }) {
       setReceipt(data.registration);
     } catch (e) {
       const detail = message(e);
-      if (detail.includes("already registered")) {
+      if (detail === "You are already registered for this event") {
         navigate("/portal", {
           replace: true,
           state: {

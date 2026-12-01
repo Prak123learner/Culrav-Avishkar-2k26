@@ -44,7 +44,7 @@ export default function EventExplorePage({
       description: desc,
       rules,
       coordinators,
-      qrCode: ev.qrCode || data.qrCode || "",
+      qrCode: ev.qrCode !== undefined ? ev.qrCode : data.qrCode || "",
       raw: ev,
     };
   });

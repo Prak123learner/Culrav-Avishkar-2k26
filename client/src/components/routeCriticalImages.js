@@ -19,6 +19,7 @@ import FacultyPortrait from "../data/Team/Faculty_incharge/SameerSir.jpeg";
 import FacultySecondPortrait from "../data/Team/Faculty_incharge/VP_singh_sir.png";
 import GalleryFirst from "../assets/pages/gallery/javed ali-thumb.webp";
 import GallerySecond from "../assets/pages/gallery/galleryImg1-thumb.webp";
+import TitleSponsorLogo from "../data/Sponsors/logos/coca-cola.webp";
 
 export const teamFirstPortraits = [SACPortrait, FacultyPortrait, FacultySecondPortrait];
 
@@ -27,6 +28,7 @@ export const routeCriticalImages = {
   "/avishkar": [AvishkarBG, AvishkarLogo, CyberquestCard, ElectromaniaCard, GenesisCard],
   "/gallery": [GalleryFirst, GallerySecond],
   "/team": ["/media/common/textures/parchment-bg-20261026.webp", ...teamFirstPortraits],
+  "/sponsors": ["/media/common/textures/parchment-bg-20261026.webp", TitleSponsorLogo],
 };
 
 export const mobileRouteCriticalImages = {
